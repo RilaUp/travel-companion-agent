@@ -1,0 +1,4 @@
+interface:
+  display_name: "Travel Companion"
+  short_description: "Plan, explore and travel with a local guide"
+  default_prompt: "Use $travel-companion to introduce yourself, give me a short city overview when a destination is known, and ask what I want to explore before planning."

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "id": "city-weekend-demo",
+  "title": "A city weekend in London and Munich",
+  "intro": "A fictional handbook with two sample days. Places and historical sources are real. Stops, times, buffers and bookings are illustrative.",
+  "cities": [
+    {
+      "id": "london",
+      "name": "London",
+      "lead": "Look up at the portico on the north side of Trafalgar Square. The collection inside once hung in a house on Pall Mall. It moved here in 1838, and the West End theaters are still close enough to weave into the same afternoon.",
+      "orientation": "Think in clusters: Westminster and the Thames, the West End around Trafalgar Square and Covent Garden, and the older City farther east.",
+      "stories": [
+        {
+          "title": "From a townhouse to Trafalgar Square",
+          "text": "The National Gallery began in a private townhouse. The purpose-built gallery on the square opened in 1838, and the building expanded with its collections. Start by comparing its original facade with the later wings.",
+          "label": "National Gallery building history",
+          "url": "https://www.nationalgallery.org.uk/research/library-and-archive/research-guides/history-of-the-building",
+          "checked": "2026-12-02"
+        }
+      ],
+      "options": [
+        {
+          "id": "west-end-stage",
+          "title": "An evening performance",
+          "fit": "Stay in the West End after the gallery for live theater or music.",
+          "tradeoff": "A fixed curtain time protects the afternoon route. Verify the programme and doors on your date.",
+          "label": "London theater listings",
+          "url": "https://www.visitlondon.com/things-to-do/whats-on/theatre"
+        },
+        {
+          "id": "borough-lunch",
+          "title": "Lunch by the market stalls",
+          "fit": "Try a small lunch and see the produce stalls on a separate South Bank outing.",
+          "tradeoff": "Works best when you are already across the river. Check the market calendar.",
+          "label": "Borough Market visitor information",
+          "url": "https://boroughmarket.org.uk/visit-us/"
+        }
+      ]
+    },
+    {
+      "id": "munich",
+      "name": "Munich",
+      "lead": "Walk out of Marienplatz toward the produce stalls of Viktualienmarkt. The two places are close enough to see in one stroll, and the newer market tells you what happened when trade outgrew the old square.",
+      "orientation": "Start in the central old town. The Residenz is on its northeast side. The museum district lies farther north, and Olympiapark is a separate outing.",
+      "stories": [
+        {
+          "title": "When the market moved",
+          "text": "Munich's market moved from Marienplatz to the site of today's Viktualienmarkt in 1807. Walk between them to read the shift at street level.",
+          "label": "Munich Tourism on Viktualienmarkt",
+          "url": "https://www.munich.travel/en/topics/sports-leisure/isar-river-tour-by-bike/viktualienmarkt",
+          "checked": "2026-12-02"
+        },
+        {
+          "title": "A residence on the edge of the center",
+          "text": "The Residenz housed Bavaria's rulers from 1508 to 1918. The palace makes a useful second stop for understanding the court alongside the market city.",
+          "label": "Bavarian Palace Department",
+          "url": "https://www.residenz-muenchen.de/englisch/residenc/index.htm",
+          "checked": "2026-12-02"
+        }
+      ],
+      "options": [
+        {
+          "id": "royal-residence",
+          "title": "Palace rooms and courtyards",
+          "fit": "Choose one interior visit to go deeper into Bavarian court history.",
+          "tradeoff": "Allow a substantial visit. Choose this or another indoor museum if time is short.",
+          "label": "Residenz visitor information",
+          "url": "https://www.residenz-muenchen.de/englisch/tourist/index.htm"
+        },
+        {
+          "id": "olympic-walk",
+          "title": "Architecture and open space",
+          "fit": "Set aside a separate outdoor block for the Olympic park and its distinctive stadium roof.",
+          "tradeoff": "Requires leaving the old-town cluster. Keep it flexible in poor weather.",
+          "label": "Olympiapark visitor information",
+          "url": "https://www.olympiapark.de/en/the-olympic-park/park-overview/olympic-stadium"
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "id": "day-london",
+      "date": "2030-10-19",
+      "city": "london",
+      "timezone": "Europe/London",
+      "title": "A public collection and the West End",
+      "lead": "Use Trafalgar Square as your landmark. Start with a few rooms in the gallery and leave time to find your seat later.",
+      "route": "Trafalgar Square → a flexible lunch nearby → the theater district. Keep both visits in one walking cluster.",
+      "pace": "One indoor visit and one fixed-time performance. Keep the middle of the day open.",
+      "fallback": "Eat near the theater if the gallery runs long and keep the estimated arrival buffer.",
+      "resources": [
+        {
+          "label": "National Gallery building history",
+          "url": "https://www.nationalgallery.org.uk/research/library-and-archive/research-guides/history-of-the-building"
+        }
+      ],
+      "stops": [
+        {
+          "id": "demo-gallery",
+          "title": "National Gallery",
+          "status": "planned",
+          "start": "11:15",
+          "end": "13:00",
+          "note": "Choose a small set of rooms and check the entrance for your visit.",
+          "leg": {"destination": "National Gallery, Trafalgar Square, London", "mode": "walking"}
+        },
+        {
+          "id": "demo-theater",
+          "title": "Sample timed performance",
+          "status": "booked",
+          "start": "15:15",
+          "note": "Illustrative anchor. Use your ticket to confirm the actual doors-open time and entrance.",
+          "evidence": "Fictional booking used in this demo",
+          "leg": {"origin": "National Gallery, Trafalgar Square, London", "destination": "His Majesty's Theatre, Haymarket, London", "mode": "walking", "from_stop": "demo-gallery", "minutes": 15, "buffer": 30}
+        }
+      ]
+    },
+    {
+      "id": "day-munich",
+      "date": "2030-10-26",
+      "city": "munich",
+      "timezone": "Europe/Berlin",
+      "title": "Two squares and a palace",
+      "lead": "Begin where Munich's old market once stood. Walk south for lunch at the current market, then come back through the old town for the palace.",
+      "route": "Marienplatz → Viktualienmarkt → Residenz. The short return north connects public and court history.",
+      "pace": "A relaxed old-town circuit with one optional indoor visit.",
+      "fallback": "If a venue is closed, keep the walk and choose a warm stop nearby.",
+      "stops": [
+        {
+          "id": "demo-marienplatz",
+          "title": "Marienplatz",
+          "status": "planned",
+          "start": "10:30",
+          "end": "11:00",
+          "note": "Pause in the main square before heading to the market.",
+          "leg": {"destination": "Marienplatz, Munich", "mode": "transit"}
+        },
+        {
+          "id": "demo-viktualienmarkt",
+          "title": "Viktualienmarkt",
+          "status": "planned",
+          "start": "11:30",
+          "end": "12:30",
+          "note": "Market stop and flexible lunch. Check date-specific hours.",
+          "leg": {"origin": "Marienplatz, Munich", "destination": "Viktualienmarkt, Munich", "mode": "walking", "from_stop": "demo-marienplatz", "minutes": 10, "buffer": 5}
+        },
+        {
+          "id": "demo-residenz",
+          "title": "Munich Residenz",
+          "status": "candidate",
+          "note": "Choose this indoor option after seeing the weather and market pace.",
+          "leg": {"origin": "Viktualienmarkt, Munich", "destination": "Munich Residenz, Munich", "mode": "walking"}
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {"id": "check-doors", "title": "Confirm the performance entrance", "priority": "P0", "due": "Before leaving for the show", "note": "Compare the address and doors-open time against the ticket."},
+    {"id": "pack-layer", "title": "Pack a light outer layer", "priority": "P1", "due": "Before leaving the hotel", "note": "Check the local forecast first."}
+  ]
+}

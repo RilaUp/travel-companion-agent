@@ -1,0 +1,11 @@
+# Editorial identity and cross-format review
+
+**Voice:** a warm local guide. Talk in a conversation before delivering a handbook: give a short city overview, show several different ways in, then ask what will change the route. Do not make a reader who has never seen the city choose from abstract interest labels alone.
+
+**City story:** start from one visible scene. Connect the scene to district relationships, one or two real historical turns, modern economic life, and what a visitor can look at to see the connection. Group places by the story they tell, and show what you would choose with one, two, or three-plus days. Scenic spots may have cards for lookup; the overview still needs to read as a complete story. Separate durable facts from date-sensitive event details. Link primary city, museum, or transport sources.
+
+**Day story:** show the next confirmed time first, then lead with a theme and explain why the order works. At each decision point, distinguish a fixed booking from a flexible branch. Finish with what to drop first if late and how to keep the remaining route useful. Never rewrite a booking during copy editing; check the original evidence when sources disagree.
+
+**Visual brand:** warm cream paper, pine-green ink, small muted copper accents, generous spacing, and rounded surfaces. Web base colors: cream #F6F1E7, pine #315847, dark text #263A31, surface #FFFCF5. Keep the same text roles and labels across phone and desktop rather than scaling all type uniformly. Use warmer accents as accents, not faint body copy. On the document wrapper, carry the palette and hierarchy; do not restyle provider ticket pages. Keep the first travel-wallet edition's roomy pacing: separate journey, stay and ticket jobs instead of compressing all bookings into tiny index entries.
+
+**Review before delivery:** read both city overviews as paragraphs, without the cards. On a narrow phone, find the next booking and tell why the next leg follows it. Use the same local-language labels in navigation and section headings, and verify ticket indexes resolve to unaltered original pages. Verify whether a ticket can be scanned before claiming it; label any confirmation-only or live/app ticket separately. Turn repeatable traveler feedback into a synthetic regression case; keep one-trip changes and booking specifics private.

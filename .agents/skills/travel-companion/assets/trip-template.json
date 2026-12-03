@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "change-to-a-unique-trip-id",
+  "title": "Your trip",
+  "intro": "Start with what is fixed and what you want to discover.",
+  "cities": [],
+  "days": [],
+  "tasks": []
+}
