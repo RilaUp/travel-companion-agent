@@ -18,6 +18,7 @@ STATUS = {
     "needs_check": "Needs verification",
 }
 ACTIVE = {"booked", "confirmed", "planned"}
+DELIVERY_LINKS = {"map": "Open day map", "calendar": "Open calendar", "pdf": "Open itinerary and tickets"}
 MODES = {"walking", "transit", "driving", "bicycling"}
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 ID_PATTERN = re.compile(r"[a-z][a-z0-9-]*", re.ASCII)
@@ -71,6 +72,10 @@ def review(trip):
         city_ids.add(identifier(city, used_ids))
         for key in ("name", "lead", "orientation"):
             required(city, key, str)
+        if "district_sketch" in city:
+            for district in required(city, "district_sketch", list):
+                for key in ("name", "relationship"):
+                    required(district, key, str)
         for story in required(city, "stories", list):
             required(story, "title", str)
             required(story, "text", str)
@@ -98,6 +103,11 @@ def review(trip):
             raise ValueError(f"Unknown timezone on {on}") from error
         for key in ("title", "lead", "route", "pace", "fallback"):
             required(day, key, str)
+        if "delivery_links" in day:
+            for kind, url in required(day, "delivery_links", dict).items():
+                if kind not in DELIVERY_LINKS:
+                    raise ValueError(f"Unknown delivery link type: {kind}")
+                check_link({"label": DELIVERY_LINKS[kind], "url": url})
         for resource in day.get("resources", []):
             check_link(resource)
         previous_end = None
@@ -108,6 +118,8 @@ def review(trip):
             stop_id = identifier(stop, used_ids)
             required(stop, "title", str)
             required(stop, "note", str)
+            if "look_for" in stop:
+                required(stop, "look_for", str)
             status = required(stop, "status", str)
             if status not in STATUS:
                 raise ValueError(f"Unknown status: {status}")
@@ -187,31 +199,46 @@ def render_city(city):
 <label class="interest"><input type="checkbox" data-value="interest:{escape(option['id'])}"> I'm interested</label></article>"""
         for option in city["options"]
     )
+    sketch_items = "".join(
+        f"<li><strong>{escape(item['name'])}</strong>: {escape(item['relationship'])}</li>"
+        for item in city.get("district_sketch", [])
+    )
+    sketch = (f'<details class="tc-disclosure tc-rule"><summary>District sketch (not to scale)</summary>'
+              f'<ol>{sketch_items}</ol></details>') if sketch_items else ""
     return f"""<section class="panel tc-section tc-rule" id="{escape(city['id'])}">
 <h2 class="tc-section-title">{escape(city['name'])}</h2><p class="lead">{escape(city['lead'])}</p>
-<p>{escape(city['orientation'])}</p><details class="tc-disclosure tc-rule"><summary>Read the local story</summary>{stories}</details>
+<p>{escape(city['orientation'])}</p>{sketch}<details class="tc-disclosure tc-rule"><summary>Read the local story</summary>{stories}</details>
 <h3 class="subheading">Explore your options</h3><p>Interests are saved here for discussion.</p>
 <div class="options tc-list">{options}</div></section>"""
 
 
 def render_stop(stop):
-    tag = escape(STATUS[stop["status"]])
+    tag = STATUS[stop["status"]]
+    if stop.get("calendar_option") in ("A", "B"):
+        tag += " · Option " + stop["calendar_option"]
+    tag = escape(tag)
     clock = "–".join(escape(stop[field]) for field in ("start", "end") if field in stop)
     leg = stop.get("leg")
     route = maps_link(leg) if leg is not None else ""
+    look = f"<p><strong>What to look for.</strong> {escape(stop['look_for'])}</p>" if stop.get("look_for") else ""
     return f"""<li class="tc-row"><div class="stop-head"><span>{clock}</span><b>{escape(stop['title'])}</b>
-<span class="status">{tag}</span></div><p>{escape(stop['note'])}</p>{route}</li>"""
+<span class="status">{tag}</span></div><p>{escape(stop['note'])}</p>{look}{route}</li>"""
 
 
 def render_day(day, warnings):
     issues = "".join(f"<li>{escape(message)}</li>" for day_id, message in warnings if day_id == day["id"])
     stops = "".join(render_stop(stop) for stop in day["stops"])
     resources = "".join(f"<li>{external(r['url'], r['label'])}</li>" for r in day.get("resources", []))
+    links = " · ".join(
+        external(day["delivery_links"][kind], label) for kind, label in DELIVERY_LINKS.items()
+        if kind in day.get("delivery_links", {})
+    )
+    delivery_nav = f'<nav aria-label="Day delivery">{links}</nav>' if links else ""
     issue_section = f'<aside class="tc-notice tc-notice--warning"><h3>Check before you go</h3><ul>{issues}</ul></aside>' if issues else ""
     resource_section = f'<details class="tc-disclosure tc-rule"><summary>Read or listen on site</summary><ul>{resources}</ul></details>' if resources else ""
     return f"""<section class="panel tc-section tc-rule" id="{escape(day['id'])}">
 <p class="date">{escape(day['date'])} · {escape(day['timezone'])}</p><h2 class="tc-section-title">{escape(day['title'])}</h2>
-{issue_section}<p class="lead">{escape(day['lead'])}</p><p>{escape(day['route'])}</p>
+{delivery_nav}{issue_section}<p class="lead">{escape(day['lead'])}</p><p>{escape(day['route'])}</p>
 <p><strong>Pace.</strong> {escape(day['pace'])}</p><p><strong>If plans change.</strong> {escape(day['fallback'])}</p>
 <ol class="stops tc-list tc-list--plain">{stops}</ol>{resource_section}</section>"""
 

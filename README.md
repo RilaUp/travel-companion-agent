@@ -2,46 +2,50 @@
 
 English · [简体中文](README.zh-CN.md) · [Releases](https://github.com/RilaUp/travel-companion-agent/releases)
 
-**A trip planner before you leave. A local guide when you arrive.**
+**Plan a self-guided trip, get ready to leave, and carry the plan with you.**
 
-Most trip planners give you places to visit. Travel Companion helps you decide **which places belong in the same day, what makes them worth seeing, and what to do if the day changes**. Start with a city, a few dates, or the bookings you already have. The agent asks what will actually change your plan, offers ideas you may not know to ask for, and turns your choices into a phone-friendly travel handbook you keep locally.
+Travel Companion is for the gap between “I’d like to go” and “I know what I’m doing today.” Give it an idea, fixed dates, or the major stops and tickets you already booked. It helps you decide what to see, builds days you can actually follow, and prepares the things you’ll open on your phone. The goal isn’t another list of top attractions. It’s a trip you understand and can carry out yourself.
 
-## When it helps
+## What it does at each stage
 
-| Your situation | What Travel Companion does |
+1. **Plan the trip.** Get a short city overview first: how the city developed, how neighborhoods fit together, and a few distinct ways to explore everyday life, art, food, or architecture. Pick what appeals to you. The planner protects your must-dos and timed bookings, then fits nearby options around real opening hours, festivals, travel time, meals and rest. It can give you an A/B day with one shared booking, not two clashing plans.
+2. **Get ready to leave.** Get a checklist with priorities and due dates for documents, transit apps and payment, airport transfers and what still needs confirmation. The guide goes beyond place names: what to look for in a museum if you have one hour, or which building details help explain the neighborhood’s history. The handbook puts that context next to the day you’ll use it.
+3. **Use it on the trip.** Open today’s plan, see the next fixed booking, navigate to the next stop and find the ticket. If rain or a closure changes the day, work with the agent to protect the next booking and revise the affected day. The agent reconciles the authorized outputs by day and tells you which changes it verified, and which are still pending.
+
+## What you take with you
+
+| Output | What you use it for |
 | --- | --- |
-| **“I have ten days in Chiba. Should I add another city?”** | Gives you a short orientation and compares a few ways to spend the trip before asking you to pick: historic towns, the coast, or a Tokyo add-on. [See the example conversation](examples/chiba-intake.md). |
-| **“I already booked a museum and a show.”** | Plans around those fixed times. Explains why stops go in that order, leaves time for meals and transit, and shows optional stops you can drop without breaking the day. |
-| **“I’m already here and it’s raining.”** | Helps you revise the day around your next booking, with a revised route and a fallback. If you also keep a map or calendar, the skill calls out which copies need to change. |
-| **“I need my itinerary at the border and my admission tickets later.”** | With the separate [Mobile Travel Wallet](https://github.com/RilaUp/mobile-travel-wallet), use **one private PDF** for both: show the itinerary if an officer asks, then find the original ticket for each visit. The PDF does not replace required entry documents or app-only tickets. |
+| **Mobile travel handbook (website)** | City guides, daily route and story, practical preparation, and links to the map, calendar and wallet when those links are available. Build it as a local HTML file; private hosting is a separate choice. |
+| **Google Maps / My Maps** | Open navigation for the next leg. In an authorized private My Maps account, see dated stops, options and route order. A map pin isn’t a walking route. |
+| **Google Calendar** | See timed anchors alongside your day. Keep alternatives A and B separate and tentative until you choose; keep the common booking once. |
+| **One private PDF** | Show the itinerary if asked at the border, then find the original booking evidence and admission ticket for each stop. Generated separately by [Mobile Travel Wallet](https://github.com/RilaUp/mobile-travel-wallet). It doesn’t replace required entry documents or app-only tickets. |
 
-## What you get in V1
+The website, map and calendar use **the same approved day plan**. Each update regenerates the local package from one source; updating online copies requires the right account and authorization. The PDF is reviewed again when its itinerary summary or underlying booking evidence changes.
 
-- **A planning conversation and a local guide.** Learn how a city took shape and how its neighborhoods fit together. Then get one story per day: why the route works, what to notice at each stop, and what to skip first. Seasonal events, shows, museums and food stops are options, not automatic additions.
-- **A mobile-friendly HTML handbook.** City and daily guides, fixed bookings, optional stops, Google Maps directions links, prioritized preparation, and a feedback export you can bring back to the agent. You choose where the file lives.
-- **Optional maps, calendar and tickets.** The skill includes a verified Drive-first workflow for private Google My Maps and a playbook for keeping A/B calendar options separate. Account changes need your authorization and a compatible signed-in browser or tool; the standalone renderer does not sync accounts. Ticket PDF generation uses the separate wallet skill.
+**Available here:** the planning skills, HTML renderer, daily map package and Calendar ICS export, plus the procedures for live delivery. An authorized agent with a compatible Google Calendar tool and signed-in browser can apply and verify changes; the standalone CLI does **not** write to Google or render ticket PDFs. The project does not book on your behalf or cover post-trip follow-up.
 
-V1 is a reusable Agent Skill and a local renderer, not a hosted chatbot, booking service, or background monitor. The renderer checks declared timing and buffers, not real-time transit or opening hours. Directions and other external links need a connection.
+## Try it
 
-## Get started
+**Plan with the agent.** Open this repository in Codex (or install the skill folders in a compatible host), then ask:
 
-**Plan a trip in Codex.** Clone or download this repo and open it as a workspace. Send:
+> Use $travel-companion. I’ve booked four nights in a city I don’t know. Start with the city and a few ways to explore it. Keep my booked museum fixed, make a departure checklist, and prepare a handbook, map, calendar and ticket wallet for my phone.
 
-> Use $travel-companion. I have ten days in Chiba and might add another city. Give me a short orientation, show me a few directions I may not have considered, and ask only what changes the plan.
+One conversation per trip makes it easy to resume. Pinning the chat does not start it. See the [Chiba intake example](examples/chiba-intake.md).
 
-Keep one chat per trip; pin it if your client supports pinning. Pinning makes it easier to return but doesn’t start a conversation. In another compatible host, install the entire [travel-companion skill folder](.agents/skills/travel-companion/SKILL.md), not just its Markdown entry point.
-
-**Try the handbook without an agent.** Download the synthetic HTML demo from the [V1 release](https://github.com/RilaUp/travel-companion-agent/releases/tag/v1.0.0) and open it in a browser. To build the same example yourself, run these commands from the repo root with Python 3.10+ and system IANA time-zone data:
+**Try the synthetic demo.** Download and unzip the demo from [Releases](https://github.com/RilaUp/travel-companion-agent/releases/latest), then open `handbook.html`. Or build the same project from the repository root, with Python 3.10+ and IANA time-zone data:
 
 ```bash
-python3 .agents/skills/travel-companion/scripts/travel_companion.py review examples/city-weekend.json
-python3 .agents/skills/travel-companion/scripts/travel_companion.py build examples/city-weekend.json --output dist/handbook.html
+python3 .agents/skills/travel-companion/scripts/sync_trip_outputs.py examples/city-weekend.json --output-dir dist/demo
 ```
 
-Open `dist/handbook.html`. The demo uses real places with fictional dates, bookings, and day plans. For your own trip, copy the [blank trip template](.agents/skills/travel-companion/assets/trip-template.json) into the ignored `trips/` directory. Never commit actual bookings, tickets, or private map links.
+Open `dist/demo/current/handbook.html` in a browser. The sample uses real places and invented dates and bookings. Try changing one planned stop while keeping its ID, build again, and compare the receipt for the affected day. Keep real trip input under the ignored `trips/` folder. Do not commit traveler data, ticket files, or private map links.
 
-## Help improve it
+## One companion, specialists you can use separately
 
-Start with the [product scope](docs/product.md) or [input format](.agents/skills/travel-companion/references/trip-format.md). Run `python3 -m unittest discover -s tests -v` before proposing a change. In an issue, describe the travel decision that was hardest and use fictional data to reproduce it.
+- [Travel Companion](.agents/skills/travel-companion/SKILL.md): runs the journey from first idea to on-trip changes.
+- [City Guide](.agents/skills/travel-city-guide/SKILL.md): city orientation, neighborhood sketches, architecture, history, museums and on-site reading.
+- [Itinerary Planner](.agents/skills/travel-itinerary-planner/SKILL.md): protected anchors, feasible day routes, alternatives and departure checklist.
+- [Travel Delivery](.agents/skills/travel-delivery/SKILL.md): website, private My Maps, Calendar and ticket-wallet handoffs with per-output verification.
 
-[MIT License](LICENSE)
+[Product review and release boundaries](docs/journey-review.md) · [Input format](.agents/skills/travel-companion/references/trip-format.md) · [MIT License](LICENSE)

@@ -2,46 +2,50 @@
 
 [English](README.md) · 简体中文 · [版本下载](https://github.com/RilaUp/travel-companion-agent/releases)
 
-**出发前一起做计划，到了当地帮你看懂城市、走好今天。**
+**从一个旅行想法，到一份在手机上能照着走的行程。**
 
-第一次去一座城市，最难的往往不是找到景点，而是**不知道还有什么值得看、怎么排才顺路，以及临时有变该舍掉哪一站**。给 Travel Companion 一个城市、几个日期，或你手上已有的预约。它会先给你一段城市导览，只问会改变计划的问题，也会主动提出你可能没想到的体验。一起选完，再把计划变成一份手机上好读、可以保存在本地的旅行手册。
+Travel Companion 是给自助旅行的人用的。你不必先列好景点，也不必从零开始：一个想去的城市、已经定好的住宿，或买好的几张票，都可以是起点。它先帮你弄懂这座城市，再和你排出走得完的每一天，最后把到了现场要打开的东西准备好。
 
-## 什么情况下用得上？
+## 从规划到旅途中，它怎么帮你？
 
-| 你遇到的情况 | Travel Companion 怎么帮你 |
+1. **规划：先认识城市，再决定怎么玩。** 先看这座城市的历史、各区的关系和当地人怎么生活，再比较几种走法：历史建筑、博物馆、街区日常，或当季节日。选出你真的想去的，把已订票和必去点固定下来，再看营业时间、节日、交通、吃饭和休息，把合适的选项放进日程。拿不准就留 A/B，两条线共用的预约只排一次。
+2. **出发前：知道要准备什么，也知道到现场看什么。** 给你一份有优先级和截止时间的清单，包括证件待确认项、机场接驳、交通 App 和支付。向导跟着日程走：博物馆只有一小时重点看什么、走到哪栋建筑该抬头看哪一处，以及它为什么会出现在这个街区。
+3. **旅途中：打开今天就知道下一步。** 在手机上看当天行程、打开导航、找原始票券。下雨、闭馆或想少走路时，告诉 Agent，它会先保住下一项固定预约，再改受影响的那天。交付后逐项说明哪些更新已核实，哪些还待操作。
+
+## 最后交给你什么？
+
+| 交付 | 你什么时候会用到 |
 | --- | --- |
-| **“想在千叶玩十天，要不要加一个城市？”** | 不急着排景点。先介绍千叶，再比较老街、海岸和东京加游这几种走法，让你知道自己在选什么。[看一段示例对话](examples/chiba-intake.md)。 |
-| **“博物馆和演出都订了，中间怎么排？”** | 先守住预约，再解释为什么 A → B → C 顺路。给交通、吃饭和休息留时间，把沿途可逛可吃的写成备选。 |
-| **“人已经到了，今天下雨怎么办？”** | 保住下一项固定预约，帮你换一条能走的路线，并指出手册、地图、日历里哪些地方需要一起更新。 |
-| **“入境被问行程，到了景点又要找票。”** | 搭配独立的 [Mobile Travel Wallet](https://github.com/RilaUp/mobile-travel-wallet)，**同一份私有 PDF** 可以在入境被问到时展示行程，现场再翻到当天的原始票券。不替代入境证件或必须在发行方 App 里出示的票。 |
+| **手机旅行网站** | 睡前看明天的路线和故事，出门前查待办，到景点前看重点。有可用链接时，从当天页面打开地图、日历和票据。默认生成本地 HTML，是否私有托管由你决定。 |
+| **Google Maps / My Maps** | 从当前一站打开导航；在授权的私有 My Maps 上按日期看路线顺序、必去点以及沿途备选。点位和实走导航是两回事。 |
+| **Google Calendar** | 在手机日历里看到每天的固定时间。A / B 分成两个暂定事件，共同的预约只保留一次。 |
+| **同一份私有 PDF** | 入境被问行程时直接展示；景点验票时翻到当天的原始票券。由独立的 [Mobile Travel Wallet](https://github.com/RilaUp/mobile-travel-wallet) 生成，不替代入境证件或发行方 App 专用票。 |
 
-## V1 交付什么？
+**网站、地图和日历跟着同一份已确认行程走。** 改一天时，从同一个行程数据重新生成本地交付；能写入的线上交付再按当天同步。PDF 只在其中的行程摘要或票据依据受影响时复核更新。
 
-- **一段规划对话，一位城市向导。** 先讲城市怎么发展、几个区怎么理解。每天再给你一条故事线：为什么这样走、到每一站看什么、累了先删哪里。展览、演出、市集和餐厅是可选项，不是把一天继续塞满。
-- **一份手机好读的 HTML 旅行手册。** 包含城市导览、每日安排、固定预约、沿途备选、Google Maps 导航、行前待办和可带回对话的反馈记录。文件存在哪里由你决定。
-- **地图、日历、票据按需交付。** Skill 内含实测的 Google Drive → 私有 My Maps 导入流程，以及把 A/B 备选分别写入日历的操作规范。写入账号需要你的授权和可用的登录环境；纯 HTML 生成器不会自己同步。票据 PDF 由独立的 Wallet Skill 生成。
+**当前可用：** 对话 Skill、手机 HTML 手册、每日地图交付文件和日历 ICS，以及线上写入与验收流程。Agent 有授权、日历工具和可用的登录浏览器时，可以实际去写并回读；单独运行生成器不会自动写进 Google，也不会生成票据 PDF。暂不包含代订或旅后复盘。
 
-V1 是可复用的 Agent Skill 和本地生成器，不是独立上线的聊天应用，也不自动订票或在后台盯行程。生成器能检查你填入的时间和缓冲，不能代替当天的交通和营业核查；导航及外部资料需要联网。
+## 怎么开始？
 
-## 怎么用？
+**跟 Agent 一起规划。** 用 Codex 打开这个项目（或在兼容的工具里安装各 Skill 目录），输入：
 
-**用 Codex 规划。** 下载或克隆项目，用 Codex 打开项目目录，发送：
+> 使用 $travel-companion。我已经定了一个城市和几晚住宿，有一张博物馆票。先介绍这座城市和几种探索方向；保留已买的票，再帮我排每天、做行前清单。最后我要手机网站、地图、日历和票据 PDF。
 
-> 使用 $travel-companion。我想去日本千叶十天，也可以加一个城市。先给我一个城市概览，主动提几个我可能没想到的玩法，再问我会影响规划的问题。
+每趟旅程可以用一个独立对话；置顶方便接着聊，但不会自动开始。也可以先看[千叶开场示例](examples/chiba-intake.md)。
 
-建议每趟旅程开一个对话。客户端支持的话可以置顶，方便回来接着聊；置顶本身不会自动开始。如果用其他兼容 Agent Skills 的工具，请安装[完整的 travel-companion Skill 目录](.agents/skills/travel-companion/SKILL.md)，而不是单独复制入口 Markdown。
-
-**不装 Agent，先看手册。** 从 [V1 发布页](https://github.com/RilaUp/travel-companion-agent/releases/tag/v1.0.0) 下载合成示例 HTML，用浏览器打开。也可以用 Python 3.10+（系统需有 IANA 时区数据）在项目根目录生成：
+**不装 Agent，试示例。** 从[发布页](https://github.com/RilaUp/travel-companion-agent/releases/latest)下载并解压示例包，打开 `handbook.html`。也可以从项目根目录运行以下命令，需要 Python 3.10+ 和 IANA 时区数据：
 
 ```bash
-python3 .agents/skills/travel-companion/scripts/travel_companion.py review examples/city-weekend.json
-python3 .agents/skills/travel-companion/scripts/travel_companion.py build examples/city-weekend.json --output dist/handbook.html
+python3 .agents/skills/travel-companion/scripts/sync_trip_outputs.py examples/city-weekend.json --output-dir dist/demo
 ```
 
-打开 `dist/handbook.html`。示例用真实地点，但日期、预约和行程安排均为虚构。做自己的行程时，从[空白模板](.agents/skills/travel-companion/assets/trip-template.json)开始，把数据放进 Git 忽略的 `trips/` 目录。不要提交真实票据、预约或私有地图链接。
+用浏览器打开 `dist/demo/current/handbook.html`。示例地点是真实的，日期和预约是虚构的。试着改一个景点、保留它的 ID，再生成一次，看变更记录涉及哪一天。实际行程放到 Git 忽略的 `trips/` 目录，不提交真实票据或私有链接。
 
-## 一起改得更好
+## 一个总入口，三个可以单独打磨的 Skill
 
-可以从[产品范围和路线图](docs/product.md)或[输入格式](.agents/skills/travel-companion/references/trip-format.md)开始。提出修改前运行 `python3 -m unittest discover -s tests -v`；反馈时说说是哪一步旅行决策最费劲，用虚构数据复现即可。
+- [Travel Companion 总入口](.agents/skills/travel-companion/SKILL.md)：串起规划、出发前和旅途中调整。
+- [城市向导](.agents/skills/travel-city-guide/SKILL.md)：城市概览、街区示意、建筑、历史、博物馆和现场导读。
+- [路线编排与行前准备](.agents/skills/travel-itinerary-planner/SKILL.md)：保护预约、编排顺路的日程、A/B 备选和待办。
+- [交付](.agents/skills/travel-delivery/SKILL.md)：网站、My Maps、日历和私有 PDF，各自确认落地。
 
-[MIT 许可证](LICENSE)
+[产品复审与边界](docs/journey-review.md) · [行程数据格式](.agents/skills/travel-companion/references/trip-format.md) · [MIT 许可证](LICENSE)

@@ -33,6 +33,24 @@ class CompanionTest(unittest.TestCase):
                      "Download planning feedback", "Map from current location"):
             self.assertIn(term, html)
 
+    def test_structured_guide_and_private_day_links_render(self):
+        day = self.trip["days"][0]
+        day["delivery_links"] = {"map": "https://example.test/map",
+                                 "calendar": "https://example.test/calendar",
+                                 "pdf": "https://example.test/wallet"}
+        day["stops"][0]["look_for"] = "Read the facade <before> going inside."
+        self.trip["cities"][0]["district_sketch"] = [
+            {"name": "West End", "relationship": "North of Trafalgar Square"}]
+        markup = companion.render(self.trip, companion.review(self.trip))
+        self.assertIn('aria-label="Day delivery"', markup)
+        for url in day["delivery_links"].values():
+            self.assertIn(f'href="{url}"', markup)
+        self.assertIn('District sketch (not to scale)', markup)
+        self.assertIn('facade &lt;before&gt;', markup)
+        day["delivery_links"]["map"] = "javascript:alert(1)"
+        with self.assertRaisesRegex(ValueError, "HTTPS"):
+            companion.review(self.trip)
+
     def test_ui_components_are_embedded_in_every_handbook(self):
         markup = companion.render(self.trip, [(self.trip["days"][0]["id"], "Check this connection")])
         css = (companion.ASSETS / "tc-components.css").read_text(encoding="utf-8")

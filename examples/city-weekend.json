@@ -35,6 +35,20 @@
           "label": "Borough Market visitor information",
           "url": "https://boroughmarket.org.uk/visit-us/"
         }
+      ],
+      "district_sketch": [
+        {
+          "name": "Westminster and the Thames",
+          "relationship": "Start south of Trafalgar Square for the river and Parliament."
+        },
+        {
+          "name": "West End",
+          "relationship": "From Trafalgar Square, walk north or west toward theatre streets."
+        },
+        {
+          "name": "The City",
+          "relationship": "A separate outing east of the West End."
+        }
       ]
     },
     {
@@ -75,6 +89,16 @@
           "label": "Olympiapark visitor information",
           "url": "https://www.olympiapark.de/en/the-olympic-park/park-overview/olympic-stadium"
         }
+      ],
+      "district_sketch": [
+        {
+          "name": "Marienplatz and Viktualienmarkt",
+          "relationship": "Use the main square, then continue south toward the food stalls."
+        },
+        {
+          "name": "Residenz",
+          "relationship": "North-east of the main square; a different lens on the old center."
+        }
       ]
     }
   ],
@@ -103,7 +127,11 @@
           "start": "11:15",
           "end": "13:00",
           "note": "Choose a small set of rooms and check the entrance for your visit.",
-          "leg": {"destination": "National Gallery, Trafalgar Square, London", "mode": "walking"}
+          "leg": {
+            "destination": "National Gallery, Trafalgar Square, London",
+            "mode": "walking"
+          },
+          "look_for": "With a short museum visit, pick one room over a full circuit. Outside, look at the classical portico and how it faces the square."
         },
         {
           "id": "demo-theater",
@@ -112,7 +140,14 @@
           "start": "15:15",
           "note": "Illustrative anchor. Use your ticket to confirm the actual doors-open time and entrance.",
           "evidence": "Fictional booking used in this demo",
-          "leg": {"origin": "National Gallery, Trafalgar Square, London", "destination": "His Majesty's Theatre, Haymarket, London", "mode": "walking", "from_stop": "demo-gallery", "minutes": 15, "buffer": 30}
+          "leg": {
+            "origin": "National Gallery, Trafalgar Square, London",
+            "destination": "His Majesty's Theatre, Haymarket, London",
+            "mode": "walking",
+            "from_stop": "demo-gallery",
+            "minutes": 15,
+            "buffer": 30
+          }
         }
       ]
     },
@@ -134,7 +169,11 @@
           "start": "10:30",
           "end": "11:00",
           "note": "Pause in the main square before heading to the market.",
-          "leg": {"destination": "Marienplatz, Munich", "mode": "transit"}
+          "leg": {
+            "destination": "Marienplatz, Munich",
+            "mode": "transit"
+          },
+          "look_for": "Read the main square as the old civic center, then notice how the market changes the scale and sound of the street."
         },
         {
           "id": "demo-viktualienmarkt",
@@ -143,20 +182,43 @@
           "start": "11:30",
           "end": "12:30",
           "note": "Market stop and flexible lunch. Check date-specific hours.",
-          "leg": {"origin": "Marienplatz, Munich", "destination": "Viktualienmarkt, Munich", "mode": "walking", "from_stop": "demo-marienplatz", "minutes": 10, "buffer": 5}
+          "leg": {
+            "origin": "Marienplatz, Munich",
+            "destination": "Viktualienmarkt, Munich",
+            "mode": "walking",
+            "from_stop": "demo-marienplatz",
+            "minutes": 10,
+            "buffer": 5
+          }
         },
         {
           "id": "demo-residenz",
           "title": "Munich Residenz",
           "status": "candidate",
           "note": "Choose this indoor option after seeing the weather and market pace.",
-          "leg": {"origin": "Viktualienmarkt, Munich", "destination": "Munich Residenz, Munich", "mode": "walking"}
+          "leg": {
+            "origin": "Viktualienmarkt, Munich",
+            "destination": "Munich Residenz, Munich",
+            "mode": "walking"
+          }
         }
       ]
     }
   ],
   "tasks": [
-    {"id": "check-doors", "title": "Confirm the performance entrance", "priority": "P0", "due": "Before leaving for the show", "note": "Compare the address and doors-open time against the ticket."},
-    {"id": "pack-layer", "title": "Pack a light outer layer", "priority": "P1", "due": "Before leaving the hotel", "note": "Check the local forecast first."}
+    {
+      "id": "check-doors",
+      "title": "Confirm the performance entrance",
+      "priority": "P0",
+      "due": "Before leaving for the show",
+      "note": "Compare the address and doors-open time against the ticket."
+    },
+    {
+      "id": "pack-layer",
+      "title": "Pack a light outer layer",
+      "priority": "P1",
+      "due": "Before leaving the hotel",
+      "note": "Check the local forecast first."
+    }
   ]
 }

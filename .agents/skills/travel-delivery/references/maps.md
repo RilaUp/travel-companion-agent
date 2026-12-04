@@ -1,0 +1,7 @@
+# Private Google My Maps
+
+Use an authorized, signed-in Google account. Reuse the named map/city layer where possible. Export UTF-8 rows with bilingual marker label, exact address/entrance, local date, category, notes, navigation link, and evidence source where applicable. Carry the shared anchor plus explicit mutually exclusive A/B labels; include order in the title, or tested day-route layers. Group by date. A line on a map or a pin import alone does not prove a real directions route.
+
+The tested browser path is **upload CSV to private Drive first → My Maps → Import → pick the existing file from Drive**. Use Address to position placemarks and Marker to title them. Reopen in viewer mode; check the city/date groups, reconcile expected and imported counts, verify entrances and route links on selected stops, inspect both branches when present, and check that public/link sharing has not been enabled. Share the private viewer URL for the correct signed-in account. For details, including direct picker and geocoding failures, use the [verified Drive-first runbook](../../travel-companion/references/output-my-maps.md) or [Google's My Maps import help](https://support.google.com/mymaps/answer/3024836?hl=en).
+
+On a replan, reconcile only managed rows or route layers and verify expected removals. Keep unrelated entries and existing permissions. If access is unavailable, provide a labelled CSV and directions links; say **not imported**. Never replace a usable map with an unverified or empty map.

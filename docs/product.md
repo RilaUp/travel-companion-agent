@@ -1,5 +1,7 @@
 # Product scope and roadmap
 
+For the current product acceptance by trip stage, see [journey review](journey-review.md).
+
 **Promise.** A traveler can start with an incomplete idea, make choices with an informed local guide, and carry the result through departure and the trip. Each reply or page should clarify the next decision or action.
 
 The primary user plans independently and wants help seeing what they would otherwise miss. A trip has more than a list of attractions. It has fixed commitments, preferences, usable geography, a daily story, things to prepare, and choices that can change.
@@ -24,7 +26,7 @@ The primary user plans independently and wants help seeing what they would other
 | P0 | Portable private plan state. The current CLI reads a JSON projection and the agent updates it. | Record interview answers, confirmed anchors, choices, dismissals and change history in one durable schema. Resume after a new session without re-asking or losing decisions. Preserve browser and external identifiers. |
 | P0 | Real route feasibility. The current CLI checks declared times and buffers. | Validate cross-time-zone transfers and date-specific service, openings and access, separate mutually exclusive branches in data, and exercise a missed-train or closure scenario with a protected anchor. |
 | P1 | In-trip access beyond a local file, and interruption recovery. | On actual iOS and Android devices, open the day view before leaving, disconnect and reopen it, check directions fallback and confirm recovery after cache removal. Make notification delivery, missed delivery and timezone behaviour observable. |
-| P1 | Opt-in provider updates. V1 ships links and an assisted Drive-first map import workflow, not automatic account sync. | Preview before calendar, reminder or map writes. Update stable IDs without duplicates, read back changes, handle failures and show the last verified time. |
+| P1 | Opt-in provider updates. The current release generates per-day links, a map manifest and city CSVs, and Calendar ICS from one itinerary. Live reconciliation is assisted, not automatic. | Preview before calendar, reminder or map writes. Update stable IDs without duplicates, read back changes, handle failures and show the last verified time. |
 | P1 | End-to-end evaluations and discovery quality. | Dry-run first replies, multi-city tradeoffs, revised routes and data privacy on varied cases. Include seasonal uncertainty, accessibility, a disruption and a user rejecting the first recommendation. |
 | Later | Commercial booking or managed assistance. | Add only when the ownership, provider permissions, payment and cancellation flow and real-world support are defined. |
 
